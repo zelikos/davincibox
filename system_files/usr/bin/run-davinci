@@ -94,4 +94,9 @@ fi
 
 link_host_paths
 
-DBUS_SYSTEM_BUS_ADDRESS=unix:path=/run/host/var/run/dbus/system_bus_socket switcherooctl launch "$DAVINCI_BIN"
+if [[ -n ${DRI_PRIME:-} ]]; then
+  # A pre-set DRI_PRIME pins the GPU; switcherooctl would overwrite it
+  exec "$DAVINCI_BIN"
+else
+  DBUS_SYSTEM_BUS_ADDRESS=unix:path=/run/host/var/run/dbus/system_bus_socket switcherooctl launch "$DAVINCI_BIN"
+fi

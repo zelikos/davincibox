@@ -1,7 +1,5 @@
 #!/bin/bash
 
-container_type="distrobox"
-container_run_command=""
 setup_launcher=true
 
 # Function to check if a file exists and then append a line
@@ -22,8 +20,7 @@ append_if_exists() {
   fi
 }
 
-if [[ $1 == "remove"  ]]
-then
+if [[ $1 == "remove"  ]]; then
     setup_launcher=false
     echo "Removing DaVinci Resolve launcher..."
 
@@ -43,22 +40,10 @@ then
 
     echo "DaVinci Resolve launcher removed."
 else
-    case $1 in
-        "toolbox")      container_type="toolbox";
-                        echo "Adding launcher for Toolbox...";;
-        "toolbx")       container_type="toolbox";
-                        echo "Adding launcher for Toolbox...";;
-        "distrobox")    echo "Adding launcher for Distrobox...";;
-        *)              echo "${1} not recognized.";
-                        echo "Did you mean toolbox, distrobox, or remove?"
-                        setup_launcher=false;;
-    esac
+  setup_launcher=true
 fi
 
-
-
-if [[ $setup_launcher = true ]]
-then
+if [[ $setup_launcher = true ]]; then
     # Copy graphics
     echo "Copying graphics..."
     mkdir -p ~/.local/share/resolve/graphics
@@ -87,13 +72,7 @@ then
     sed -i "s,Icon=/opt/resolve/graphics,Icon=$HOME/.local/share/resolve/graphics," ~/.local/share/applications/DaVinci*.desktop
     sed -i "s,Path=.*,Path=$HOME," ~/.local/share/applications/{blackmagicraw*,DaVinci*}.desktop
 
-    if [[ $container_type == "toolbox" ]]; then
-        container_run_command="/usr/bin/toolbox run -c davincibox"
-    elif [[ $container_type == "distrobox" ]]; then
-        container_run_command="distrobox enter -n davincibox --"
-    fi
-
-    sed -i "s,Exec=,Exec=$container_run_command /usr/bin/run-davinci ," ~/.local/share/applications/{blackmagicraw*,DaVinci*}.desktop
+    sed -i "s,Exec=,Exec=distrobox enter -n davincibox -- /usr/bin/run-davinci ," ~/.local/share/applications/{blackmagicraw*,DaVinci*}.desktop
         
     # Add StartupWMClass Property (Makes GNOME know which app each window belongs to)
     append_if_exists "$HOME/.local/share/applications/blackmagicraw-player.desktop" "StartupWMClass=Blackmagic RAW Player"
@@ -104,8 +83,7 @@ then
 
     # Overwrite shortcut created by upstream DaVinci Resolve installer
     desktop_shortcut=$HOME/Desktop/com.blackmagicdesign.resolve.desktop
-    if [[ -f $desktop_shortcut ]]
-    then
+    if [[ -f $desktop_shortcut ]]; then
         echo "Overwriting desktop shortcut..."
         cp "$HOME/.local/share/applications/DaVinciResolve.desktop" "$desktop_shortcut"
     fi

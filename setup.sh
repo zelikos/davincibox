@@ -1,27 +1,9 @@
 #!/bin/bash
 
-container_type=""
-container_create_prefix=""
-container_run_prefix=""
 davincibox_flavor=""
 installer_path=""
 nvidia_gpu=false
 valid_installer=false
-
-set_container_type () {
-    container_manager=$1
-    if [[ $container_manager == "toolbox" ]]; then
-        echo "Toolbox found."
-        container_type="toolbox"
-        container_create_prefix="toolbox create -c davincibox"
-        container_run_prefix="toolbox run --container davincibox"
-    elif [[ $container_manager == "distrobox" ]]; then
-        echo "Distrobox found."
-        container_type="distrobox"
-        container_create_prefix="distrobox create -n davincibox"
-        container_run_prefix="distrobox enter davincibox --"
-    fi
-}
 
 get_gpu_type () {
     if command -v lshw &> /dev/null; then
@@ -63,7 +45,7 @@ run_davinci_setup () {
     if [[ $? -eq 0 ]]; then
       # Run setup-davinci
       extracted_installer="squashfs-root/AppRun"
-      $container_run_prefix /usr/bin/setup-davinci $extracted_installer $container_type
+      distrobox enter davincibox -- /usr/bin/setup-davinci $extracted_installer
       rm -rf squashfs-root/
     else
         echo "${installer} could not be extracted."
@@ -82,14 +64,14 @@ create_davincibox_container () {
 
     # Manual workaround for new NVIDIA flags because trying to construct
     # the command programmatically with variables caused quotation problems
-    if [[ $container_type == distrobox && $nvidia_gpu == true ]]; then
+    if [[ $nvidia_gpu == true ]]; then
       distrobox create -n davincibox --additional-flags "--device nvidia.com/gpu=all" -i ghcr.io/zelikos/davincibox:latest
     else
-      $container_create_prefix -i ghcr.io/zelikos/$davincibox_flavor:latest
+      distrobox create -n davincibox -i ghcr.io/zelikos/davincibox-opencl:latest
     fi
     # Ensure packages are up-to-date in case of old container build
-    $container_run_prefix sudo dnf -y update
-    $container_run_prefix echo "davincibox initialized"
+    distrobox enter davincibox -- sudo dnf -y update
+    distrobox enter davincibox -- echo "davincibox initialized"
 }
 
 remove_davincibox_container () {
@@ -101,28 +83,16 @@ remove_davincibox_container () {
 
 # Check if distrobox is installed
 if ! command -v distrobox &> /dev/null; then
-    # If no distrobox, check for toolbox
-    echo "Distrobox not found. Checking for toolbox..."
-    if ! command -v toolbox &> /dev/null; then
-        echo "Toolbox not found."
-        # If neither are installed, inform the user, then exit
-        echo "Please install either distrobox or toolbox to use this script."
-        exit
-    else
-        set_container_type "toolbox"
-        get_gpu_type
-    fi
+    echo "Distrobox not found."
+    echo "To use davincibox's guided setup,"
+    echo "please make sure that distrobox is installed."
+    exit 1
 else
-    set_container_type "distrobox"
     get_gpu_type
-    # if [[ $nvidia_gpu == true ]]; then
-    #     container_create_prefix+=" --additional-flags \"--gpus all\""
-    #     echo "Container creation prefix: $container_create_prefix"
-    # fi
 fi
 
 if [[ $1 == "remove" ]]; then
-    $container_run_prefix /usr/bin/add-davinci-launcher remove
+    distrobox enter davincibox -- /usr/bin/add-davinci-launcher remove
 
     echo "Removing DaVinci Resolve and davincibox..."
     remove_davincibox_container

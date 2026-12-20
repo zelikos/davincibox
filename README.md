@@ -40,7 +40,7 @@ DaVinci Resolve on Linux, especially the free version, has [limited codec suppor
 
 ## Requirements & GPU Information
 
-You will need [Podman](https://podman.io/), as well as [`distrobox`](https://github.com/89luca89/distrobox) or [`toolbox`](https://github.com/containers/toolbox).
+You will need [Podman](https://podman.io/), as well as [`distrobox`](https://github.com/89luca89/distrobox). You can also use [Toolbx](https://github.com/containers/toolbox) as an alternative to distrobox, but davincibox's guided setup focuses on distrobox to keep things simpler.
 
 You will also need the latest release of DaVinci Resolve from [Blackmagic's website](https://www.blackmagicdesign.com/products/davinciresolve).
 
@@ -56,26 +56,23 @@ AMD uses ROCm, and should generally work out of the box on modern AMD GPUs (RX 6
 
 [GPU support in ROCm is very limited](https://rocm.docs.amd.com/projects/install-on-linux/en/latest/reference/system-requirements.html#supported-gpus) and it may not work on older AMD GPUs (RX 5000 series and prior). If the standard setup instructions do not result in a functional DaVinci Resolve, you can instead try using `rusticl`:
 
-  - Distrobox: `distrobox enter davincibox`
-  - Toolbox: `toolbox enter davincibox`
+First, make sure you are in the davincibox container:
 
-Then, from inside davincibox:
+`distrobox enter davincibox`
 
-```
-sudo dnf install mesa-libOpenCL
+Then, install the Mesa OpenCL package:
 
-# If you exclude the path below, run-davinci defaults to launching DaVinci Resolve.
-# If you want to launch one of the other programs included with Resolve,
-# use the path to its binary as shown below.
-run-davinci -c /path/to/binary
-```
+`sudo dnf install mesa-libOpenCL`
+
+Finally, try running DaVinci Resolve with rusticl enabled:
+
+`run-davinci -c`
 
 If rusticl does work better for you and you would like to launch Resolve with rusticl via the desktop shortcut, you can adjust the `DaVinciResolve.desktop` file in `$HOME/.local/share/applications`.
 
 Change the `Exec=` line as follows:
 
-  - Distrobox: `Exec=distrobox enter -n davincibox -- /usr/bin/run-davinci -c /opt/resolve/bin/resolve %u`
-  - Toolbox: `Exec=/usr/bin/toolbox run -c davincibox /usr/bin/run-davinci -c /opt/resolve/bin/resolve %u`
+`Exec=distrobox enter -n davincibox -- /usr/bin/run-davinci -c /opt/resolve/bin/resolve %u`
 
 You can do the same for the other programs that come with DaVinci Resolve, too; just add the `-c` flag after `/usr/bin/run-davinci`.
 
@@ -137,30 +134,14 @@ First, get davincibox set up. There are two different builds of davincibox, depe
 
 **NVIDIA Users**
 
-Distrobox:
-
 ```
 distrobox create -i ghcr.io/zelikos/davincibox:latest --additional-flags "--device nvidia.com/gpu=all" -n davincibox
 ```
 
-Toolbox:
-
-```
-toolbox create -i ghcr.io/zelikos/davincibox:latest -c davincibox
-```
-
 **Intel & AMD Users**
-
-Distrobox:
 
 ```
 distrobox create -i ghcr.io/zelikos/davincibox-opencl:latest -n davincibox
-```
-
-Toolbox:
-
-```
-toolbox create -i ghcr.io/zelikos/davincibox-opencl:latest -c davincibox
 ```
 
 #### Install DaVinci Resolve
@@ -171,43 +152,20 @@ On the host, run `--appimage-extract` on your DaVinci Resolve installer
 /path/to/DaVinci_Resolve_version_Linux.run --appimage-extract
 ```
 
-Then, run `setup-davinci squashfs-root/AppRun distrobox/toolbox` from within the container
-
-e.g.
-
-Distrobox:
+Then, run `setup-davinci squashfs-root/AppRun` from within the container
 
 ```
-distrobox enter davincibox -- setup-davinci squashfs-root/AppRun distrobox
+distrobox enter davincibox -- setup-davinci squashfs-root/AppRun
 ```
-
-Toolbox:
-
-```
-toolbox run --container davincibox setup-davinci squashfs-root/AppRun toolbox
-```
-
-The suffix at the end is for the `add-davinci-launcher` script. If omitted, setup will still run, but adding the launcher to your application menu won't work.
-
-You can still run `add-davinci-launcher` separately, as either `add-davinci-launcher distrobox` or `add-davinci-launcher toolbox`, depending on what you're using.
 
 After installation completes, you can remove the `squashfs-root` directory.
 
 If you install OpenFX plugins on the host in `/usr/OFX/Plugins`, `run-davinci` will link that directory into the container when Resolve is launched so the same plugins are visible inside davincibox.
 
-After setup, run `sudo dnf update` in the container to ensure drivers are up to date:
-
-
-Distrobox:
+After setup, run `sudo dnf update` in the container to ensure drivers and other packages are up to date:
 
 ```
 distrobox enter davincibox -- sudo dnf update
-```
-
-Toolbox:
-
-```
-toolbox run -c davincibox sudo dnf update
 ```
 
 ## Upgrading
@@ -232,24 +190,12 @@ Then, follow the Uninstallation section below and go through manual setup again.
 
 Run `./setup.sh remove`, or
 
-Distrobox:
-
 ```
 # If you are upgrading, you can avoid this line
 distrobox enter davincibox -- add-davinci-launcher remove
 
 distrobox stop davincibox
 distrobox rm davincibox
-```
-
-Toolbox:
-
-```
-# If you are upgrading, you can avoid this line
-toolbox run --container davincibox add-davinci-launcher remove
-
-podman container stop davincibox
-toolbox rm davincibox
 ```
 
 ## Troubleshooting
@@ -336,8 +282,7 @@ Davincibox ships with switcheroo-control for handling multi-GPU systems, primari
 
 Enter davincibox with:
 
-  - Distrobox: `distrobox enter davincibox`
-  - Toolbox: `toolbox enter davincibox`
+`distrobox enter davincibox`
 
 Then, to list the GPUs switcheroo-control detects, run `list-gpus`; this is a wrapper for `switcherooctl list` that includes a needed environment variable for it to work in distrobox.
 

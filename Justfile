@@ -61,12 +61,17 @@ install-resolve installer:
 
 check-gpu:
     #!/usr/bin/env bash
-    VGA_ADAPTER=$(lspci | grep -i vga)
-    if [[ ${VGA_ADAPTER,,} =~ "nvidia" ]]; then
+
+    DRIVER="Kernel driver in use:"
+    VGA_ADAPTER=$(lspci -nnk | grep -i -A3 -E "vga|3d|display")
+
+    if [[ $VGA_ADAPTER =~ "$DRIVER nvidia" ]]; then
         echo "NVIDIA found."
-    elif [[ ${VGA_ADAPTER,,} =~ "amd" ]]; then
+    elif [[ $VGA_ADAPTER =~ "$DRIVER amdgpu" ]]; then
         echo "AMD GPU found."
-    elif [[ ${VGA_ADAPTER,,} =~ "intel" ]]; then
+    elif [[ $VGA_ADAPTER =~ "$DRIVER i915" ]]; then
+        echo "Intel GPU found."
+    elif [[ $VGA_ADAPTER =~ "$DRIVER xe" ]]; then
         echo "Intel GPU found."
     else
         echo "Could not determine GPU vendor."
@@ -77,12 +82,12 @@ check-gpu:
 full-setup installer:
     #!/usr/bin/env bash
 
-    GPU_TYPE=""
-
     just check-installer {{installer}}
     if [[ $? -eq 0 ]]; then
-        VGA_ADAPTER=$(lspci | grep -i vga)
-        if [[ ${VGA_ADAPTER,,} =~ "nvidia" ]]; then
+        DRIVER="Kernel driver in use:"
+        VGA_ADAPTER=$(lspci -nnk | grep -i -A3 -E "vga|3d|display")
+
+        if [[ $VGA_ADAPTER =~ "$DRIVER nvidia" ]]; then
             just build
         else
             just build-opencl

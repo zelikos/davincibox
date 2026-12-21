@@ -9,7 +9,7 @@ DRIVER="Kernel driver in use:"
 get_gpu_type () {
     if command -v lspci &> /dev/null; then
         GPU_VENDOR=$(lspci -nnk | grep -i -A3 -E "vga|3d|display")
-        [[ $VGA_ADAPTER =~ "$DRIVER nvidia" ]]; then
+        if [[ $VGA_ADAPTER =~ "$DRIVER nvidia" ]]; then
             echo "Nvidia GPU detected."
             nvidia_gpu=true
             davincibox_flavor="davincibox"

@@ -1,6 +1,6 @@
 # davincibox
 
-This project aims to provide a ready-to-go container with all of the needed dependencies to install and run DaVinci Resolve on Linux, based on information compiled by bluesabre in his [GitHub Gist](https://gist.github.com/bluesabre/8814afece711b0ca49de34c41e50b296). Davincibox is primarily intended for users of image-based systems such as Fedora Atomic Desktops and Universal Blue images, but it can be used on any Linux distro that distrobox is available on.
+This project aims to provide a ready-to-go container with all of the needed dependencies to install and run DaVinci Resolve on Linux, based on information compiled by bluesabre in his [GitHub Gist](https://gist.github.com/bluesabre/8814afece711b0ca49de34c41e50b296). Davincibox is primarily intended for users of image-based systems such as Fedora Atomic Desktops and similar, but it can be used on any Linux distro that distrobox is available on.
 
 ## Disclaimers
 
@@ -8,13 +8,14 @@ This project and its maintainer are **not** affiliated nor associated with Black
 
 ### OS Support
 
-The following distros are considered "officially" supported:
+The following distros are considered supported by me:
 
-- Fedora Atomic (i.e. Silverblue, Kinoite)
-- Bluefin
-- Bazzite
+- Fedora Atomic (i.e. Silverblue, Kinoite); derivatives such as Bazzite should work too
+- GNOME OS
 
-Support for other distros such as Arch Linux, NixOS, Debian, and any derivatives are done on a best effort basis, but considered community supported. The priority for davincibox is for image-based/atomic systems due to those benefiting most from the container-based approach.
+SteamOS support is in progress, but considered experimental. I have also tested an Arch Linux setup with GNOME, but due to Arch Linux's highly customizable nature I have to consider it community-supported.
+
+Support for other distros such as NixOS, Debian, Ubuntu, and any derivatives of them are also considered community supported. The priority for davincibox is for image-based/atomic systems due to those benefiting most from the container-based approach.
 
 For Debian, Ubuntu, and Linux Mint users, if you have difficulties with using davincibox, another great option for using DaVinci Resolve is [MakeResolveDeb by Daniel Tufvesson](https://www.danieltufvesson.com/makeresolvedeb). Do note that if using MakeResolveDeb, if using an AMD GPU, you will need to install ROCm (or `rusticl`) yourself; for Intel, you will need `intel-compute-runtime`.
 

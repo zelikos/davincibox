@@ -32,85 +32,26 @@ For GPU-specific information, see the [wiki](https://codeberg.org/zelikos/davinc
 - [Intel](https://codeberg.org/zelikos/davincibox/wiki/Intel)
 - [NVIDIA](https://codeberg.org/zelikos/davincibox/wiki/NVIDIA)
 
-## Setup
+## Basic Setup
 
-### CLI:
+First, download DaVinci Resolve from Blackmagic's website, as well as the [`setup.sh` script](https://codeberg.org/zelikos/davincibox/raw/branch/main/setup.sh) from this repository. Extract the .zip folder from the DaVinci Resolve download. It is also recommended to move `setup.sh` into the extracted folder to simplify the following installation steps.
 
-Open a terminal, then run `chmod +x /path/to/setup.sh`
+Then, open your terminal app to the folder extracted above. On GNOME, the default is Console or Terminal. On KDE Plasma, it is Konsole. GNOME and KDE both provide a "Open in Terminal" or similarly-named option in the context menus of their respective file managers as well.
 
-Then, `/path/to/setup.sh /path/to/DaVinci_Resolve_versionnumber_Linux.run`
-
-### GUI:
-
-If you're more comfortable in a GUI:
-
-If you're using GNOME, open Files and navigate to where you downloaded the script to. In the example below, the script is in the same folder that I extracted the DaVinci Resolve download to. I recommend you do the same for ease of use, as the rest of the instructions will assume you have done so.
-
-![](screenshots/setup_01.webp)
-
-Right-click, and select Properties.
-
-![](screenshots/setup_02.webp)
-
-Then, make sure "Executable as Program" is toggled on.
-
-![](screenshots/setup_03.webp)
-
-Right-click on an empty spot in the folder. You should see either "Open in Console" as in the screenshot, or "Open in Terminal." Either will be fine.
-
-![](screenshots/setup_04.webp)
-
-In the newly-opened terminal window, enter the command below. Replace 'version' with the version of DaVinci Resolve that you are installing (see screenshot for example):
+Or, you can navigate to the folder manually:
 
 ```
-./setup.sh ./DaVinci_Resolve_version_Linux.run
+cd /path/to/DaVinci/installer/folder
 ```
 
-![](screenshots/setup_05.webp)
-
-Then, follow any further prompts in the installation script.
-
-### Manual
-
-#### Setup Davincibox
-
-First, get davincibox set up. There are two different builds of davincibox, depending on whether you use an NVIDIA GPU or not:
-
-**NVIDIA Users**
+Then:
 
 ```
-distrobox create -i ghcr.io/zelikos/davincibox:latest --additional-flags "--device nvidia.com/gpu=all" -n davincibox
+chmod +x setup.sh
+./setup.sh DaVinci_Resolve_versionnumber_Linux.run
 ```
 
-**Intel & AMD Users**
-
-```
-distrobox create -i ghcr.io/zelikos/davincibox-opencl:latest -n davincibox
-```
-
-#### Install DaVinci Resolve
-
-On the host, run `--appimage-extract` on your DaVinci Resolve installer
-
-```
-/path/to/DaVinci_Resolve_version_Linux.run --appimage-extract
-```
-
-Then, run `setup-davinci squashfs-root/AppRun` from within the container
-
-```
-distrobox enter davincibox -- setup-davinci squashfs-root/AppRun
-```
-
-After installation completes, you can remove the `squashfs-root` directory.
-
-If you install OpenFX plugins on the host in `/usr/OFX/Plugins`, `run-davinci` will link that directory into the container when Resolve is launched so the same plugins are visible inside davincibox.
-
-After setup, run `sudo dnf update` in the container to ensure drivers and other packages are up to date:
-
-```
-distrobox enter davincibox -- sudo dnf update
-```
+For more installation methods, see [the wiki](https://codeberg.org/zelikos/davincibox/wiki/Setup-Methods).
 
 ## Upgrading
 

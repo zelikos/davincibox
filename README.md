@@ -197,19 +197,6 @@ distrobox rm davincibox
 ```
 
 ## Troubleshooting
-### No Audio output
-DaVinci Resolve uses ALSA. In `davincibox` this is supported via the `pipewire-alsa` plugin, which re-directs sound to pipewire.
-This however requires that the host system provides a pipewire server. If your host-system uses some other sound server, this might not work.
-
-You can either convert your host system to provide `pipewire` or change your `davincibox` instance to use any sound server you have running.
-
-For example, if your host-system uses `pulseaudio`, you can change `davincibox` as follows:
-
-```
-> distrobox enter -n davincibox
-> sudo dnf remove pipewire-alsa
-> sudo dnf install alsa-plugins-pulseaudio
-```
 
 ### Resolve fails to export media (e.g. "Failed to write the video frame")
 DaVinci's internal codecs seem to have some issues at times with some types of source media in combination with some output formats.

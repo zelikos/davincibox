@@ -1,4 +1,5 @@
 alsa-lib
+alsa-plugins-pulseaudio
 apr
 apr-util
 dbus-libs

@@ -46,17 +46,20 @@ link_host_paths () {
 }
 
 get_gpu_type () {
+  DRIVER="Kernel driver in use:"
+
   # Checks only for nvidia driver and not nouveau
-  if lshw -c video 2>/dev/null | grep -qi "driver=nvidia"; then
+  GPU_VENDOR=$(lspci -nnk | grep -i -A3 -E "vga|3d|display")
+  if [[ $VGA_ADAPTER =~ "$DRIVER nvidia" ]]; then
     GPU_TYPE="nvidia"
   # Checks for amdgpu so that we can specify using rusticl by default
-  elif lshw -c video 2>/dev/null | grep -qi "driver=amdgpu"; then
+  elif [[ $VGA_ADAPTER =~ "$DRIVER amdgpu" ]]; then
     GPU_TYPE="amd"
   # We don't have any special handling necessary for Intel GPUs at this time,
   # so we aren't currently checking for them.
   # In case we need to in the future, the Intel drivers are:
-  # - driver=i915
-  # - driver=xe
+  # - i915
+  # - xe
   fi
 }
 

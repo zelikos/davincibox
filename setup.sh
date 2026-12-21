@@ -4,10 +4,12 @@ davincibox_flavor=""
 installer_path=""
 nvidia_gpu=false
 valid_installer=false
+DRIVER="Kernel driver in use:"
 
 get_gpu_type () {
-    if command -v lshw &> /dev/null; then
-        if lshw -c video 2>/dev/null | grep -qi "driver=nvidia"; then
+    if command -v lspci &> /dev/null; then
+        GPU_VENDOR=$(lspci -nnk | grep -i -A3 -E "vga|3d|display")
+        [[ $VGA_ADAPTER =~ "$DRIVER nvidia" ]]; then
             echo "Nvidia GPU detected."
             nvidia_gpu=true
             davincibox_flavor="davincibox"
@@ -17,11 +19,10 @@ get_gpu_type () {
           davincibox_flavor="davincibox-opencl"
         fi
     else
-        echo "ERROR: lshw not found. Could not determine GPU vendor."
-        echo "Install the lshw package to use setup.sh,"
-        echo "or follow the manual setup instructions instead:"
-        echo "https://github.com/zelikos/davincibox#manual"
-        exit 1
+        echo "ERROR: lspci not found. Could not determine GPU vendor."
+        echo "Falling back to OpenCL"
+        nvidia_gpu=false
+        davincibox_flavor="davincibox-opencl"
     fi
 }
 

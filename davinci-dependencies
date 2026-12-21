@@ -18,12 +18,12 @@ libxkbfile
 libXrandr
 libXtst
 libXxf86vm
-lshw
 mesa-libGLU
 mesa-libOpenCL
 mtdev
 nss
 ocl-icd
+pciutils
 pipewire-alsa
 pulseaudio-libs
 python3-gobject

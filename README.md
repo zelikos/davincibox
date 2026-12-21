@@ -23,14 +23,6 @@ For Debian, Ubuntu, and Linux Mint users, if you have difficulties with using da
 
 My own testing for davincibox has been with an AMD RX 6600XT GPU, an AMD RX 9070 GPU, and an Intel Core Ultra 5 125H (i.e. Intel Arc integrated graphics). Other users have contributed test results here: [#21](https://github.com/zelikos/davincibox/issues/21)
 
-AMD GPUs use ROCm (AMD's official compute package). There have previously been stability issues with using ROCm, typically in Fusion, but otherwise most everything does work. Note that AMD's [official GPU support for ROCm](https://rocm.docs.amd.com/projects/radeon/en/latest/docs/compatibility/native_linux/native_linux_compatibility.html#gpu-support-matrix) is limited, and users of older AMD GPUs (such as the RX 500 series) may not have success with ROCm.
-
-Intel GPUs use `intel-compute-runtime`. No issues have been found so far.
-
-Previously, `rusticl` (via the `mesa-libOpenCL` package) was included as the default for AMD GPUs, but this was found to [break ROCm entirely](https://github.com/zelikos/davincibox/issues/173), and so is no longer included in `davincibox-opencl`.
-
-I do not have an NVIDIA GPU at this time and **cannot** directly troubleshoot issues with using them. Support and troubleshooting for NVIDIA-related issues is very reliant on members of the community.
-
 ### DaVinci Resolve Studio
 
 Davincibox has had limited testing with DaVinci Resolve Studio. Use at your own risk. See [#26](https://github.com/zelikos/davincibox/issues/26)
@@ -39,7 +31,7 @@ Davincibox has had limited testing with DaVinci Resolve Studio. Use at your own 
 
 DaVinci Resolve on Linux, especially the free version, has [limited codec support](https://documents.blackmagicdesign.com/SupportNotes/DaVinci_Resolve_19_Supported_Codec_List.pdf?_v=1723705210000). Unless you can show that certain codecs are available when using DaVinci Resolve outside of davincibox, but not when using davincibox, **do not** report issues about missing codecs here.
 
-## Requirements & GPU Information
+## Requirements & GPU-specific Information
 
 You will need [Podman](https://podman.io/), as well as [`distrobox`](https://github.com/89luca89/distrobox). You can also use [Toolbx](https://github.com/containers/toolbox) as an alternative to distrobox, but davincibox's guided setup focuses on distrobox to keep things simpler.
 
@@ -75,6 +67,8 @@ Change the `Exec=` line as follows:
 
 You can do the same for the other programs that come with DaVinci Resolve, too; just add the `-c` flag after `/usr/bin/run-davinci`.
 
+Note that `rusticl` was previously found to [break ROCm entirely](https://github.com/zelikos/davincibox/issues/173), so if you intend to switch back to ROCm you will need to undo the above steps and remove `mesa-libOpenCL`.
+
 ### Intel
 
 For Intel GPUs, the `intel-compute-runtime` package is included and used by default.
@@ -86,6 +80,8 @@ If needed, `rusticl` can also be used via the same instructions in the AMD secti
 NVIDIA users will need to install the `nvidia-container-toolkit` on their host OS. If you are using a [Universal Blue](https://universal-blue.org/) image such as [Bluefin](https://projectbluefin.io/), this will already be installed. Otherwise, see [NVIDIA's installation guide](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html) for instructions for your distribution.
 
 You may additionally need to add a SELinux policy to allow containers to use your GPU. See the "Adding the SELinux policy module" in this [guide](https://www.redhat.com/en/blog/how-use-gpus-containers-bare-metal-rhel-8). Otherwise, you may get an "Unsupported GPU processing mode" error when launching Resolve.
+
+I do not have an NVIDIA GPU at this time and **cannot** directly troubleshoot issues with using them. Support and troubleshooting for NVIDIA-related issues is very reliant on members of the community.
 
 ## Setup
 

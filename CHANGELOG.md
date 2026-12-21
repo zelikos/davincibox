@@ -1,5 +1,20 @@
 # Changelog
 
+## [3.4.0](https://github.com/zelikos/davincibox/compare/v3.3.0...v3.4.0) (2026-12-21)
+
+
+### Features
+
+* **just:** Add commands for local davincibox builds and setup ([eb5c609](https://github.com/zelikos/davincibox/commit/eb5c60984bdda89f7ac21a635cd3f8a49e1df957))
+* Remove Toolbx integration and instructions ([eae2034](https://github.com/zelikos/davincibox/commit/eae2034b6d6447e2fe3fabca39bc2283da244baf))
+
+
+### Bug Fixes
+
+* Don't use `distrobox-enter` ([b8cd162](https://github.com/zelikos/davincibox/commit/b8cd1620a02b51d780ae6db7dea0a17fe7023042))
+* provide host udev rules for USB Speed Editor access ([13afc9f](https://github.com/zelikos/davincibox/commit/13afc9f7d045b3b6d717bd497f0ae80193562c00))
+* provide host udev rules for USB Speed Editor access ([#279](https://github.com/zelikos/davincibox/issues/279)) ([09e9fa7](https://github.com/zelikos/davincibox/commit/09e9fa7b296e27db6e888e392423181e8d7bfc2a))
+
 ## [3.3.0](https://github.com/zelikos/davincibox/compare/v3.2.1...v3.3.0) (2026-05-14)
 
 

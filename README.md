@@ -2,7 +2,7 @@
 
 This project aims to provide a ready-to-go container with all of the needed dependencies to install and run DaVinci Resolve on Linux, based on information compiled by bluesabre in his [GitHub Gist](https://gist.github.com/bluesabre/8814afece711b0ca49de34c41e50b296). Davincibox is primarily intended for users of image-based systems such as Fedora Atomic Desktops and similar, but it can be used on any Linux distro that distrobox is available on.
 
-For more information about OS support, see the [wiki page](https://codeberg.org/zelikos/davincibox/wiki/OS-Support).
+**See the [davincibox wiki](https://codeberg.org/zelikos/davincibox/wiki/Home) for more information about OS support, installation methods, troubleshooting steps and more.**
 
 ## Disclaimers
 

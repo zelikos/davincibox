@@ -89,6 +89,16 @@ full-setup installer:
 
         if [[ $VGA_ADAPTER =~ "$DRIVER nvidia" ]]; then
             just build
+        elif [[ $VGA_ADAPTER =~ "$DRIVER amdgpu" ]]; then
+            cat /etc/os-release | grep -qi "ID=steamos"
+            if [[ $? -eq 0 ]]; then
+                echo "SteamOS detected."
+                echo "For AMD users on SteamOS, rusticl is currently required."
+                echo "Using base davincibox image."
+                just build
+            else
+                just build-opencl
+            fi
         else
             just build-opencl
         fi

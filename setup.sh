@@ -13,14 +13,32 @@ get_gpu_type () {
             echo "Nvidia GPU detected."
             nvidia_gpu=true
             davincibox_flavor="davincibox"
+        elif [[ $GPU_VENDOR =~ "$DRIVER amdgpu" ]]; then
+            cat /etc/os-release | grep -qi "ID=steamos"
+            if [[ $? -eq 0 ]]; then
+                echo "SteamOS detected. Falling back to davincibox base image."
+                echo "rusticl is currently required for AMD GPUs on SteamOS."
+                echo "See the wiki for more information: https://codeberg.org/zelikos/davincibox/wiki/AMD"
+                nvidia_gpu=false
+                davincibox_flavor="davincibox"
+            else
+                echo "AMD GPU detected."
+                nvidia_gpu=false
+                davincibox_flavor="davincibox-opencl"
+            fi
+        elif [[ $GPU_VENDOR =~ "$DRIVER i915" ]]; then
+            echo "Intel GPU detected."
+            nvidia_gpu=false
+            davincibox_flavor="davincibox-opencl"
         else
-          echo "No NVIDIA GPU detected. Using OpenCL"
-          nvidia_gpu=false
-          davincibox_flavor="davincibox-opencl"
+            echo "GPU vendor could not be determined."
+            echo "Falling back to OpenCL image."
+            nvidia_gpu=false
+            davincibox_flavor="davincibox-opencl"
         fi
     else
         echo "ERROR: lspci not found. Could not determine GPU vendor."
-        echo "Falling back to OpenCL"
+        echo "Falling back to OpenCL image."
         nvidia_gpu=false
         davincibox_flavor="davincibox-opencl"
     fi
@@ -68,7 +86,7 @@ create_davincibox_container () {
     if [[ $nvidia_gpu == true ]]; then
       distrobox create -n davincibox --additional-flags "--device nvidia.com/gpu=all" -i ghcr.io/zelikos/davincibox:latest
     else
-      distrobox create -n davincibox -i ghcr.io/zelikos/davincibox-opencl:latest
+      distrobox create -n davincibox -i ghcr.io/zelikos/$davincibox_flavor:latest
     fi
     # Ensure packages are up-to-date in case of old container build
     distrobox enter davincibox -- sudo dnf -y update

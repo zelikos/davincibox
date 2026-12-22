@@ -55,21 +55,27 @@ For more installation methods, see [the wiki](https://codeberg.org/zelikos/davin
 
 ## Upgrading
 
-Usually, you'll only need to update the packages in the container (i.e. driver updates), not the container image itself. In this case, simply run `sudo dnf update` in davincibox as shown above.
+**For new releases of DaVinci Resolve:**
 
-Otherwise, a full upgrade requires re-creating the davincibox container with the newest version of the image. This should only needed if there has been a new GitHub release for davincibox, as this may include changes to the `setup-davinci` or `add-davinci-launcher` scripts. **When reporting issues, a full upgrade should be performed first**.
+Resolve's download button in the "New update" popup [does not work](https://codeberg.org/zelikos/davincibox/issues/213), so you will have to download the new version from Blackmagic's website if you want to update, then perform the upgrade steps further down this page.
 
-If a new version of davincibox is available and you need to upgrade, you can do so manually or with `setup.sh`.
+For davincibox itself, you'll usually only need to update the packages in the container (i.e. driver updates), not the container image itself. In this case, simply run `sudo dnf update` in davincibox:
 
-### `setup.sh`
+```
+distrobox enter davincibox -- sudo dnf update
+```
 
-Run `setup.sh upgrade`, then follow the installation steps above.
+Otherwise, a full upgrade requires re-creating the davincibox container with the newest version of the image. This should only be needed if there has been a new GitHub release for davincibox, as this may include changes to the `setup-davinci` or `add-davinci-launcher` scripts. **When reporting issues, a full upgrade should be performed first**.
 
-### Manual
+### Upgrade with `setup.sh`
+
+Run `setup.sh upgrade`, then follow the initial installation steps.
+
+### Manually upgrade
 
 First, run `podman image pull ghcr.io/zelikos/davincibox:latest`
 
-Then, follow the Uninstallation section below and go through manual setup again.
+Then, follow the Uninstallation section below, and, finally, go through manual setup again.
 
 ## Uninstallation
 

@@ -50,10 +50,10 @@ get_gpu_type () {
 
   # Checks only for nvidia driver and not nouveau
   GPU_VENDOR=$(lspci -nnk | grep -i -A3 -E "vga|3d|display")
-  if [[ $VGA_ADAPTER =~ "$DRIVER nvidia" ]]; then
+  if [[ $GPU_VENDOR =~ "$DRIVER nvidia" ]]; then
     GPU_TYPE="nvidia"
   # Checks for amdgpu so that we can specify using rusticl by default
-  elif [[ $VGA_ADAPTER =~ "$DRIVER amdgpu" ]]; then
+  elif [[ $GPU_VENDOR =~ "$DRIVER amdgpu" ]]; then
     GPU_TYPE="amd"
   # We don't have any special handling necessary for Intel GPUs at this time,
   # so we aren't currently checking for them.

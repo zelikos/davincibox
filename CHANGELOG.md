@@ -1,5 +1,21 @@
 # Changelog
 
+## [3.5.0](https://github.com/zelikos/davincibox/compare/v3.4.0...v3.5.0) (2026-12-22)
+
+
+### Features
+
+* Initial SteamOS support ([8edc50f](https://github.com/zelikos/davincibox/commit/8edc50fc44b8e02dd18b4653a766761caf1d16a7))
+* Switch to lspci to get GPU info ([28cd36a](https://github.com/zelikos/davincibox/commit/28cd36a8a42b92abec37c1afbd444d857b020514)), closes [#262](https://github.com/zelikos/davincibox/issues/262)
+
+
+### Bug Fixes
+
+* Add alsa-plugins-pulseaudio to dependencies ([44b72f0](https://github.com/zelikos/davincibox/commit/44b72f0cf8fbea3a85c55a91cb3cbd38d60f2351)), closes [#280](https://github.com/zelikos/davincibox/issues/280)
+* **just:** Make GPU check more robust ([a53c1ef](https://github.com/zelikos/davincibox/commit/a53c1ef82d87b6e5b024adfcfd7402941aed1ddd))
+* **setup.sh:** Add missing bracket ([482bdad](https://github.com/zelikos/davincibox/commit/482bdad159fedabdc0cf0a779884f7b88531c127))
+* Use correct variable name in GPU vendor checks ([b3c0419](https://github.com/zelikos/davincibox/commit/b3c041934b3afbce8f31e3f5d50420f2f4a09ab8))
+
 ## [3.4.0](https://github.com/zelikos/davincibox/compare/v3.3.0...v3.4.0) (2026-12-21)
 
 

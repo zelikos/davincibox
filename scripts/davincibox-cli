@@ -36,6 +36,7 @@ pull () {
     fi
 }
 
+# TODO: Add NVIDIA support
 create () {
     FLAVOR=$1
     CONTAINER_NAME="davincibox"
@@ -127,7 +128,16 @@ full-setup () {
     check-gpu
     if [[ $gpu_vendor == "nvidia" ]]; then
         build_arg=""
-    # TODO: SteamOS check for AMD GPUs
+    elif [[ $gpu_vendor == "amd" ]]; then
+        cat /etc/os-release | grep -qi "ID=steamos"
+        if [[ $? -eq 0 ]]; then
+            echo "SteamOS detected."
+            echo "davincibox currently requires use of rusticl for AMD GPUs on SteamOS."
+            echo "Using base davincibox image."
+            build_arg=""
+        else
+            build_arg="opencl"
+        fi
     else
         build_arg="opencl"
     fi

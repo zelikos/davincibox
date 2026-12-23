@@ -1,0 +1,68 @@
+#!/usr/bin/env bash
+
+# This install script grabs the davincibox-cli script
+# from https://codeberg.org/zelikos/davincibox/raw/branch/main/scripts/davincibox-cli
+# and installs it into $HOME/.local/bin
+
+install_path=$HOME/.local/bin
+
+
+# Ensure installation path exists
+create_install_directory () {
+    echo "Ensuring install directory $install_path exists..."
+    mkdir -p $install_path
+    if [[ $? -eq 0 ]]; then
+        return 0
+    else
+        echo "Error: Could not create install directory."
+        exit 1
+    fi
+}
+
+# Fetch davincibox-cli from Codeberg repository
+download_davincibox_cli () {
+    echo "Downloading davincibox-cli to $install_path..."
+
+    if ! command -v curl &> /dev/null; then
+        if ! command -v wget &> /dev/null; then
+            echo "Either curl or wget are required for this script to function."
+            exit 1
+        else
+            download_command="wget -O"
+        fi
+    else
+        download_command="curl -fo"
+    fi
+
+    $download_command $install_path/davincibox-cli https://codeberg.org/zelikos/davincibox/raw/branch/main/scripts/davincibox-cli
+    if [[ $? -eq 0 ]]; then
+        return 0
+    else
+        echo "Error: Could not download davincibox-cli to $install_path"
+        exit 1
+    fi
+}
+
+# Ensure davincibox-cli is executable
+finalize_cli_install () {
+    echo "Making davincibox-cli executable..."
+    chmod +x $install_path/davincibox-cli
+    if [[ $? -eq 0 ]]; then
+        return 0
+    else
+        echo "Error: Could not make davincibox-cli executable."
+        exit 1
+    fi
+}
+
+
+# Inform user about adding $HOME/.local/bin to their PATH
+inform_local_bin_path () {
+    echo "Installation of davincibox-cli complete."
+    echo "Ensure that $HOME/.local/bin is in your PATH."
+}
+
+create_install_directory
+download_davincibox_cli
+finalize_cli_install
+inform_local_bin_path

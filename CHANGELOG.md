@@ -1,5 +1,19 @@
 # Changelog
 
+## [3.6.0](https://github.com/zelikos/davincibox/compare/v3.5.0...v3.6.0) (2026-12-23)
+
+
+### Features
+
+* Add davincibox-cli script ([70cf2b6](https://github.com/zelikos/davincibox/commit/70cf2b6af5e942767f0b3a0bc84999ff99e9cf06))
+* Add install-cli script ([ca17631](https://github.com/zelikos/davincibox/commit/ca176315eb98b6fb2f0f54ed0c3e86b0fb377034))
+* **cli:** Add help command and output ([53e9c35](https://github.com/zelikos/davincibox/commit/53e9c35ed0a49873c84f17af3ffec1296d821c9a))
+
+
+### Bug Fixes
+
+* **cli:** Add check for SteamOS on AMD GPUs ([b678a8e](https://github.com/zelikos/davincibox/commit/b678a8e0c4e0e749f112837f847e05b515e0c345))
+
 ## [3.5.0](https://github.com/zelikos/davincibox/compare/v3.4.0...v3.5.0) (2026-12-22)
 
 

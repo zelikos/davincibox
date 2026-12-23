@@ -144,6 +144,41 @@ full-setup () {
     fi
 }
 
+show-help () {
+    cat << EOF
+davincibox-cli subcommand [arg]
+
+Available subcommands:
+
+    build [opencl]
+        Build davincibox image locally. Append \`opencl\` to build davincibox-opencl.
+
+    pull [opencl]
+        Pull pre-built davincibox image. Append \`opencl\` to pull davincibox-opencl.
+
+    create [opencl]
+        Create davincibox container. Append \`opencl\` to create container from davincibox-opencl.
+
+    install INSTALLER_FILE
+        Install DaVinci Resolve from provided installer file.
+
+    full-setup
+        Performs a full setup of davincibox and DaVinci Resolve using an installer file provided as an argument.
+
+    local-setup
+        Same as full-setup, but performs a local image build instead of pulling a pre-built image.
+
+    check-installer INSTALLER_FILE
+        Check installer file provided as argument to verify that it exists.
+
+    check-gpu
+        Check the system's GPU vendor.
+
+    help
+        Display this help information.
+EOF
+}
+
 cli_arg=$1
 
 case $cli_arg in
@@ -171,8 +206,12 @@ case $cli_arg in
     local-setup)
         full-setup $2 true
         ;;
+    help)
+        show-help
+        ;;
     *)
         echo "Command $cli_arg not recognized."
+        show-help
         exit 1
         ;;
 esac

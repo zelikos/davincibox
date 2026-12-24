@@ -1,1 +1,8 @@
 blank_issues_enabled: false
+contact_links:
+  - name: Troubleshooting
+    url: https://codeberg.org/zelikos/davincibox/wiki/Troubleshooting
+    about: Check here first for troubleshooting steps that may relate to the issue you are facing.
+  - name: DaVinci Resolve's Supported Codecs
+    url: https://documents.blackmagicdesign.com/SupportNotes/DaVinci_Resolve_20_Supported_Codec_List.pdf
+    about: Verify that the media you are trying to use is actually supported by DaVinci Resolve.

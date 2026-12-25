@@ -46,8 +46,8 @@ get_gpu_type () {
 
 check_davinci_installer () {
     installer=$1
-    if [[ ! -f $installer ]]; then
-        echo "$1 is not a valid filename."
+    if [[ ! -f "$installer" ]]; then
+        echo "$installer is not a valid filename."
         echo "Re-run this script with a valid DaVinci Resolve installer."
         echo "e.g. ./setup.sh DaVinci_Resolve_18.5.1_Linux.run"
         valid_installer=false
@@ -59,15 +59,15 @@ check_davinci_installer () {
 run_davinci_setup () {
     installer=$1
     # Extract DaVinci installer
-    echo "Extracting ${installer} ..."
-    $installer --appimage-extract
+    echo "Extracting $installer ..."
+    "$installer" --appimage-extract
     if [[ $? -eq 0 ]]; then
       # Run setup-davinci
       extracted_installer="squashfs-root/AppRun"
       distrobox enter davincibox -- /usr/bin/setup-davinci $extracted_installer
       rm -rf squashfs-root/
     else
-        echo "${installer} could not be extracted."
+        echo "$installer could not be extracted."
         echo "Please double-check that it is a valid DaVinci Resolve installer."
         exit
     fi
@@ -123,12 +123,13 @@ elif [[ $1 == "upgrade" ]]; then
     echo "as you would for a fresh installation."
     echo "e.g. ./setup.sh DaVinci_Resolve_18.5.1_Linux.run"
 else
-    installer_path=$(readlink -e $1)
+    # installer_path=$(readlink -e $1)
+    installer_path="$1"
     # Create davincibox container on user's system
     create_davincibox_container
     # Check that provided installer path is valid
-    check_davinci_installer $installer_path
+    check_davinci_installer "$installer_path"
     if [[ $valid_installer == true ]]; then
-        run_davinci_setup $installer_path
+        run_davinci_setup "$installer_path"
     fi
 fi

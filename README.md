@@ -25,7 +25,7 @@ DaVinci Resolve on Linux, especially the free version, has [limited codec suppor
 
 ## Requirements
 
-You will need [Podman](https://podman.io/), as well as [`distrobox`](https://github.com/89luca89/distrobox).
+You will need [Podman](https://podman.io/), as well as [`distrobox`](https://github.com/89luca89/distrobox). Also, make sure you have `crun` installed as the container runtime. Some distros, such as Linux Mint, default to `runc` instead, which causes issues.
 
 You will also need the latest release of DaVinci Resolve from [Blackmagic's website](https://www.blackmagicdesign.com/products/davinciresolve).
 

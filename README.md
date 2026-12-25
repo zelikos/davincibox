@@ -98,6 +98,12 @@ distrobox rm davincibox
 
 See the [Troubleshooting](https://codeberg.org/zelikos/davincibox/wiki/Troubleshooting) section of the wiki.
 
+Alternatively, for AMD/Intel (Mesa) GPUs, set `DRI_PRIME` to the value from `list-gpus` for the GPU you want (not the `Default: yes` one), and `run-davinci` will exec Resolve directly instead of letting switcherooctl choose. From a shell, `export DRI_PRIME=pci-0000_01_00_0`; in a launcher's `Exec=` line, prefix with `env` (a bare assignment won't work):
+
+`Exec=env DRI_PRIME=pci-0000_01_00_0 distrobox enter -n davincibox -- /usr/bin/run-davinci`
+
+NVIDIA uses switcheroo-control's own offload variables rather than `DRI_PRIME`, so on NVIDIA stick with the `switcherooctl launch -g #` method above.
+
 ## Credits
 
 Sean Davis, AKA [bluesabre](https://github.com/bluesabre)

@@ -1,8 +1,15 @@
 # davincibox
 
-This project aims to provide a ready-to-go container with all of the needed dependencies to install and run DaVinci Resolve on Linux, based on information compiled by bluesabre in his [GitHub Gist](https://gist.github.com/bluesabre/8814afece711b0ca49de34c41e50b296). Davincibox is primarily intended for users of image-based systems such as Fedora Atomic Desktops and similar, but it can be used on any Linux distro that distrobox is available on.
+This project aims to provide a ready-to-go container with all of the needed dependencies to install and run DaVinci Resolve on Linux, based on information compiled by bluesabre in his [GitHub Gist](https://gist.github.com/bluesabre/8814afece711b0ca49de34c41e50b296). The davincibox container is primarily intended for users of image-based systems such as Fedora Atomic Desktops, GNOME OS, KDE Linux, and similar, but it can be used on any Linux-based OS that distrobox is available on.
 
 **See the [davincibox wiki](https://codeberg.org/zelikos/davincibox/wiki/Home) for more information about OS support, installation methods, troubleshooting steps and more.**
+
+## NOTICE
+
+**The legacy `setup.sh` script in this repository is being replaced by a new [`davincibox-cli` utility](https://codeberg.org/zelikos/davincibox-cli).** The `setup.sh` script will remain here for backwards compatibility purposes, but development priority is shifting to `davincibox-cli`. Installation and usage information can be found in the [`davincibox-cli` README](https://codeberg.org/zelikos/davincibox-cli/src/branch/main/README.md).
+
+The instructions down below for `setup.sh` will remain for the foreseeable future for archival purposes.
+
 
 ## Disclaimers
 
@@ -10,7 +17,7 @@ This project and its maintainer are **not** affiliated nor associated with Black
 
 ### DaVinci Resolve Studio
 
-Davincibox has had limited testing with DaVinci Resolve Studio. Use at your own risk. See [#26](https://github.com/zelikos/davincibox/issues/26)
+davincibox has had limited testing with DaVinci Resolve Studio. Use at your own risk. See [#26](https://github.com/zelikos/davincibox/issues/26)
 
 ### Codecs
 
@@ -18,13 +25,11 @@ DaVinci Resolve on Linux, especially the free version, has [limited codec suppor
 
 ## Requirements
 
-You will need [Podman](https://podman.io/), as well as [`distrobox`](https://github.com/89luca89/distrobox). You can also use [Toolbx](https://github.com/containers/toolbox) as an alternative to distrobox, but davincibox's guided setup focuses on distrobox to keep things simpler.
+You will need [Podman](https://podman.io/), as well as [`distrobox`](https://github.com/89luca89/distrobox).
 
 You will also need the latest release of DaVinci Resolve from [Blackmagic's website](https://www.blackmagicdesign.com/products/davinciresolve).
 
 Your user in the host system may need to be a member of the groups 'render' and 'video'. You can add these with `usermod -aG render,video USERNAME` in the console of the host system.
-
-If you're less comfortable in the CLI, I recommend using the `setup.sh` script from this repository to help simplify the setup process, but ultimately use of the CLI is a requirement.
 
 For GPU-specific information, see the [wiki](https://codeberg.org/zelikos/davincibox/wiki/GPU-Support-%26-Requirements):
 
@@ -32,7 +37,7 @@ For GPU-specific information, see the [wiki](https://codeberg.org/zelikos/davinc
 - [Intel](https://codeberg.org/zelikos/davincibox/wiki/Intel)
 - [NVIDIA](https://codeberg.org/zelikos/davincibox/wiki/NVIDIA)
 
-## Basic Setup
+## Basic Setup (old)
 
 First, download DaVinci Resolve from Blackmagic's website, as well as the [`setup.sh` script](https://codeberg.org/zelikos/davincibox/raw/branch/main/setup.sh) from this repository. Extract the .zip folder from the DaVinci Resolve download. It is also recommended to move `setup.sh` into the extracted folder to simplify the following installation steps.
 
@@ -53,7 +58,7 @@ chmod +x setup.sh
 
 For more installation methods, see [the wiki](https://codeberg.org/zelikos/davincibox/wiki/Setup-Methods).
 
-## Upgrading
+## Upgrading (old)
 
 **For new releases of DaVinci Resolve:**
 
@@ -77,7 +82,7 @@ First, run `podman image pull ghcr.io/zelikos/davincibox:latest`
 
 Then, follow the Uninstallation section below, and, finally, go through manual setup again.
 
-## Uninstallation
+## Uninstallation (old)
 
 Run `./setup.sh remove`, or
 

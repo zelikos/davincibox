@@ -1,15 +1,15 @@
-name: Bug report
-description: File a bug report.
-title: "Bug: "
+name: Issue report
+description: Report an issue you have run into when using the davincibox container.
+title: "Issue: "
 body:
   - type: markdown
     attributes:
       value: |
-        Before reporting a bug, make sure that you can reproduce it on the latest version of davincibox.
+        NOTICE: This issue tracker is for issues with running DaVinci Resolve within the davincibox container. For issues with the setup and installation process, please report them in the [davincibox-cli issue tracker](https://codeberg.org/zelikos/davincibox-cli/issues) instead.
 
-        See the [upgrading](https://github.com/zelikos/davincibox#upgrading) section of the README for more information.
+        Before reporting a bug, make sure that you can reproduce it on the latest version of davincibox. See the [upgrading section of the davincibox-cli README](https://codeberg.org/zelikos/davincibox-cli#upgrade-to-new-davincibox-container-image) for more information.
 
-        Also, be sure to **read the [Disclaimers section of the README](https://github.com/zelikos/davincibox?tab=readme-ov-file#disclaimers) first**. Your issue may already be known and/or is an upstream issue with DaVinci Resolve directly, not with this project. Your issue might also be documented in the [troubleshooting section of the wiki](https://codeberg.org/zelikos/davincibox/wiki/Troubleshooting).
+        Also, be sure to consult the [troubleshooting section of the wiki](https://codeberg.org/zelikos/davincibox/wiki/Troubleshooting). Your issue may already be known and/or is an upstream issue with DaVinci Resolve directly, not with this project.
   - type: checkboxes
     id: not-about-codecs
     attributes:
@@ -21,9 +21,9 @@ body:
   - type: textarea
     id: what-happened
     attributes:
-      label: Describe the bug
-      description: A clear and concise description of the bug.
-      placeholder: Installation failed
+      label: Describe the issue
+      description: A clear and concise description of the issue.
+      placeholder: Installation failed with <summary of error>
     validations:
       required: true
   - type: textarea
@@ -41,11 +41,12 @@ body:
   - type: dropdown
     id: install-method
     attributes:
-      label: Installation method used
-      description: You can select multiple.
+      label: Installation methods tried
+      description: You can select multiple if applicable. Note that setup.sh is being deprecated in favor of davincibox-cli.
       options:
+        - davincibox-cli
         - setup.sh
-        - Manual with Distrobox
+        - Manual setup
       default: 0
       multiple: true
     validations:
@@ -66,6 +67,18 @@ body:
       placeholder: GNOME, KDE Plasma
     validations:
       required: true
+  - type: input
+    id: podman-version
+    attributes:
+      label: Podman Version
+      description: The version of podman on your system.
+      placeholder: Place the output of `podman --version` here.
+  - type: input
+    id: distrobox-version
+    attributes:
+      label: Distrobox Version
+      description: The version of distrobox on your system.
+      placeholder: Place the output of `distrobox --version` here.
   - type: dropdown
     id: gpu-vendor
     attributes:

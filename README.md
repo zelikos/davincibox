@@ -5,8 +5,11 @@ This project aims to provide a ready-to-go container with all of the needed depe
 **See the [davincibox wiki](https://codeberg.org/zelikos/davincibox/wiki/Home) for more information about OS support, installation methods, troubleshooting steps and more.**
 
 > [!NOTE]
+> 
 > **The legacy `setup.sh` script in this repository is being replaced by a new [`davincibox-cli` utility](https://codeberg.org/zelikos/davincibox-cli).**
+> 
 > The `setup.sh` script will remain here for backwards compatibility purposes, but development priority is shifting to `davincibox-cli`. Installation and usage information can be found on the [`davincibox-cli` wiki page](https://codeberg.org/zelikos/davincibox/wiki/davincibox-cli.-).
+> 
 > The previous usage instructions for `setup.sh` have been moved to [this wiki page for archival purposes](https://codeberg.org/zelikos/davincibox/wiki/setup.sh).
 
 

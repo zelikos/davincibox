@@ -19,6 +19,19 @@ body:
         - label: I understand
           required: true
   - type: textarea
+    id: system-information
+    attributes:
+      label: System Information
+      description: Information about your system. Use `davincibox-cli system-info` and paste the output below.
+      placeholder: "OS: GNOME OS 51\n
+        Desktop Environment:  GNOME\n
+        GPU:  [0300]: Intel Corporation Meteor Lake-P [Intel Arc Graphics] [8086:7d55]\n
+        CPU:  Intel(R) Core(TM) Ultra 5 125H\n
+        Podman: podman version 6.2.1\n
+        Distrobox: distrobox: 1.8.2.5"
+    validations:
+      required: true
+  - type: textarea
     id: what-happened
     attributes:
       label: Describe the issue
@@ -42,80 +55,13 @@ body:
     id: install-method
     attributes:
       label: Installation methods tried
-      description: You can select multiple if applicable. Note that setup.sh is being deprecated in favor of davincibox-cli.
+      description: You can select multiple if applicable.
       options:
         - davincibox-cli
-        - setup.sh
         - Manual setup
+        - Other (explain below)
       default: 0
       multiple: true
-    validations:
-      required: true
-  - type: input
-    id: os-version
-    attributes:
-      label: OS Version
-      description: Your operating system and the version number.
-      placeholder: Ubuntu 26.04, Fedora 45
-    validations:
-      required: true
-  - type: input
-    id: desktop-environment
-    attributes:
-      label: Desktop Environment
-      description: The desktop environment (or window manager) you are using.
-      placeholder: GNOME, KDE Plasma
-    validations:
-      required: true
-  - type: input
-    id: podman-version
-    attributes:
-      label: Podman Version
-      description: The version of podman on your system.
-      placeholder: Place the output of `podman --version` here.
-  - type: input
-    id: distrobox-version
-    attributes:
-      label: Distrobox Version
-      description: The version of distrobox on your system.
-      placeholder: Place the output of `distrobox --version` here.
-  - type: dropdown
-    id: gpu-vendor
-    attributes:
-      label: GPU Vendor
-      description: Select multiple if running a multi-GPU system, such as an NVIDIA dGPU with an AMD APU.
-      multiple: true
-      options:
-        - AMD
-        - Intel
-        - NVIDIA
-    validations:
-      required: true
-  - type: input
-    id: gpu-model
-    attributes:
-      label: GPU Model
-      description: The specific GPU from your GPU vendor.
-      placeholder: RX 9070, RTX 4080, Core Ultra 125H iGPU
-  - type: input
-    id: cpu-model
-    attributes:
-      label: CPU
-      description: The CPU in your system.
-      placeholder: Intel Core Ultra 125H, Ryzen 7 5700X
-    validations:
-      required: true
-  - type: dropdown
-    id: integrated-gpu
-    attributes:
-      label: CPU w/ integrated GPU?
-      description: If the CPU has an integrated GPU, it's possible the issue is with `switcherooctl` not correctly prioritizing your dedicated GPU instead. See the [troubleshooting section of the wiki](https://codeberg.org/zelikos/davincibox/wiki/Troubleshooting#dual-gpu-systems).
-      options:
-        - Unsure
-        - Has iGPU
-        - No iGPU
-      default: 0
-      multiple: false
     validations:
       required: true
   - type: dropdown
@@ -136,14 +82,6 @@ body:
       label: DaVinci Resolve version
       description: The DaVinci Resolve version number shown as part of the installer download
       placeholder: "20.0"
-    validations:
-      required: true
-  - type: input
-    id: davincibox-version
-    attributes:
-      label: Davincibox build (***NOT the GitHub release number***)
-      description: The ***full, unedited, NOT truncated, output*** of the command `podman image list | grep davincibox`
-      placeholder: ghcr.io/zelikos/davincibox-opencl          latest      559e3c624962  7 weeks ago  2.74 GB
     validations:
       required: true
   - type: textarea

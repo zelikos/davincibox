@@ -4,11 +4,10 @@ This project aims to provide a ready-to-go container with all of the needed depe
 
 **See the [davincibox wiki](https://codeberg.org/zelikos/davincibox/wiki/Home) for more information about OS support, installation methods, troubleshooting steps and more.**
 
-## NOTICE
-
-**The legacy `setup.sh` script in this repository is being replaced by a new [`davincibox-cli` utility](https://codeberg.org/zelikos/davincibox-cli).** The `setup.sh` script will remain here for backwards compatibility purposes, but development priority is shifting to `davincibox-cli`. Installation and usage information can be found in the [`davincibox-cli` README](https://codeberg.org/zelikos/davincibox-cli/src/branch/main/README.md).
-
-The instructions down below for `setup.sh` will remain for the foreseeable future for archival purposes.
+> [!NOTE]
+> **The legacy `setup.sh` script in this repository is being replaced by a new [`davincibox-cli` utility](https://codeberg.org/zelikos/davincibox-cli).**
+> The `setup.sh` script will remain here for backwards compatibility purposes, but development priority is shifting to `davincibox-cli`. Installation and usage information can be found on the [`davincibox-cli` wiki page](https://codeberg.org/zelikos/davincibox/wiki/davincibox-cli.-).
+> The previous usage instructions for `setup.sh` have been moved to [this wiki page for archival purposes](https://codeberg.org/zelikos/davincibox/wiki/setup.sh).
 
 
 ## Disclaimers
@@ -36,63 +35,6 @@ For GPU-specific information, see the [wiki](https://codeberg.org/zelikos/davinc
 - [AMD](https://codeberg.org/zelikos/davincibox/wiki/AMD)
 - [Intel](https://codeberg.org/zelikos/davincibox/wiki/Intel)
 - [NVIDIA](https://codeberg.org/zelikos/davincibox/wiki/NVIDIA)
-
-## Basic Setup (old)
-
-First, download DaVinci Resolve from Blackmagic's website, as well as the [`setup.sh` script](https://codeberg.org/zelikos/davincibox/raw/branch/main/setup.sh) from this repository. Extract the .zip folder from the DaVinci Resolve download. It is also recommended to move `setup.sh` into the extracted folder to simplify the following installation steps.
-
-Then, open your terminal app to the folder extracted above. On GNOME, the default is Console or Terminal. On KDE Plasma, it is Konsole. GNOME and KDE both provide a "Open in Terminal" or similarly-named option in the context menus of their respective file managers as well.
-
-Or, you can navigate to the folder manually:
-
-```
-cd /path/to/DaVinci/installer/folder
-```
-
-Then:
-
-```
-chmod +x setup.sh
-./setup.sh DaVinci_Resolve_versionnumber_Linux.run
-```
-
-For more installation methods, see [the wiki](https://codeberg.org/zelikos/davincibox/wiki/Setup-Methods).
-
-## Upgrading (old)
-
-**For new releases of DaVinci Resolve:**
-
-Resolve's download button in the "New update" popup [does not work](https://codeberg.org/zelikos/davincibox/issues/213), so you will have to download the new version from Blackmagic's website if you want to update, then perform the upgrade steps further down this page.
-
-For davincibox itself, you'll usually only need to update the packages in the container (i.e. driver updates), not the container image itself. In this case, simply run `sudo dnf update` in davincibox:
-
-```
-distrobox enter davincibox -- sudo dnf update
-```
-
-Otherwise, a full upgrade requires re-creating the davincibox container with the newest version of the image. This should only be needed if there has been a new GitHub release for davincibox, as this may include changes to the `setup-davinci` or `add-davinci-launcher` scripts. **When reporting issues, a full upgrade should be performed first**.
-
-### Upgrade with `setup.sh`
-
-Run `setup.sh upgrade`, then follow the initial installation steps.
-
-### Manually upgrade
-
-First, run `podman image pull ghcr.io/zelikos/davincibox:latest`
-
-Then, follow the Uninstallation section below, and, finally, go through manual setup again.
-
-## Uninstallation (old)
-
-Run `./setup.sh remove`, or
-
-```
-# If you are upgrading, you can avoid this line
-distrobox enter davincibox -- add-davinci-launcher remove
-
-distrobox stop davincibox
-distrobox rm davincibox
-```
 
 ## Troubleshooting
 

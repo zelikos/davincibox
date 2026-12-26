@@ -1,5 +1,27 @@
 # Changelog
 
+## [4.0.0](https://github.com/zelikos/davincibox/compare/v3.6.0...v4.0.0) (2026-12-26)
+
+
+### ⚠ BREAKING CHANGES
+
+* **README:** Soft-deprecate setup.sh
+
+### Features
+
+* Move davincibox-cli to separate repository ([3ff05c2](https://github.com/zelikos/davincibox/commit/3ff05c20c1f70e22ab3a3ddc1981bf7929c66db8))
+* **setup-davinci:** Support davincibox-cli logging ([d80fe36](https://github.com/zelikos/davincibox/commit/d80fe36f996f974ed4d3a712a1b58a24495bbb41))
+
+
+### Bug Fixes
+
+* **setup.sh:** Correctly detect spaces and special characters ([5fab5a2](https://github.com/zelikos/davincibox/commit/5fab5a2ba1bf2cba9cd2835262bd5e443d8cc5ba)), closes [#144](https://github.com/zelikos/davincibox/issues/144) [#253](https://github.com/zelikos/davincibox/issues/253)
+
+
+### Documentation
+
+* **README:** Soft-deprecate setup.sh ([2a06bdd](https://github.com/zelikos/davincibox/commit/2a06bdd6576b9e8e5fd6278c513deec84dd84a63))
+
 ## [3.6.0](https://github.com/zelikos/davincibox/compare/v3.5.0...v3.6.0) (2026-12-23)
 
 

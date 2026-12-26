@@ -5,6 +5,8 @@ valid=false
 install_success=false
 add_launcher=false
 
+davincibox_cli_log=$HOME/.local/share/davincibox-cli/davincibox-cli.log
+
 if [[ $1 ]]
 then
     installer=$(readlink -e $1)
@@ -23,7 +25,11 @@ fi
 if [[ $valid = true ]]
 then
     # See https://github.com/zelikos/davincibox/issues/35
-    sudo QT_QPA_PLATFORM=minimal SKIP_PACKAGE_CHECK=1 $installer -i -a -y
+    if [[ -f $davincibox_cli_log ]]; then
+    	sudo QT_QPA_PLATFORM=minimal SKIP_PACKAGE_CHECK=1 $installer -i -a -y >> $davincibox_cli_log
+    else
+	    sudo QT_QPA_PLATFORM=minimal SKIP_PACKAGE_CHECK=1 $installer -i -a -y
+	fi
     if [[ $? -eq 0 ]]; then
         install_success=true
     fi

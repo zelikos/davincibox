@@ -5,6 +5,7 @@ installer_path=""
 nvidia_gpu=false
 valid_installer=false
 DRIVER="Kernel driver in use:"
+davincibox_cache_dir="$HOME/.cache/davincibox"
 
 get_gpu_type () {
     if command -v lspci &> /dev/null; then
@@ -63,9 +64,14 @@ run_davinci_setup () {
     "$installer" --appimage-extract
     if [[ $? -eq 0 ]]; then
       # Run setup-davinci
-      extracted_installer="squashfs-root/AppRun"
-      distrobox enter davincibox -- /usr/bin/setup-davinci $extracted_installer
-      rm -rf squashfs-root/
+      mkdir -p "$davincibox_cache_dir"
+      extracted_installer_dir="squashfs-root"
+      installer_location="$davincibox_cache_dir/$extracted_installer_dir"
+      # Workaround for davincibox/#144
+      echo "Moving $extracted_installer_dir to $installer_location"
+      mv "$extracted_installer_dir" "$installer_location"
+      distrobox enter davincibox -- /usr/bin/setup-davinci "$installer_location/AppRun"
+      rm -rf "$installer_location"
     else
         echo "$installer could not be extracted."
         echo "Please double-check that it is a valid DaVinci Resolve installer."

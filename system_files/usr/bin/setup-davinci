@@ -9,12 +9,12 @@ davincibox_cli_log=$HOME/.local/share/davincibox-cli/davincibox-cli.log
 
 if [[ $1 ]]
 then
-    installer=$(readlink -e $1)
-    if [[ -f $installer ]]
+    installer=$1
+    if [[ -f "$installer" ]]
     then
         valid=true
     else
-        echo "${1} is not a valid file."
+        echo "$1 is not a valid file."
     fi
 else
     echo "Please provide the path to the extracted DaVinci Resolve installer file."
@@ -26,9 +26,9 @@ if [[ $valid = true ]]
 then
     # See https://github.com/zelikos/davincibox/issues/35
     if [[ -f $davincibox_cli_log ]]; then
-    	sudo QT_QPA_PLATFORM=minimal SKIP_PACKAGE_CHECK=1 $installer -i -a -y >> $davincibox_cli_log
+    	sudo QT_QPA_PLATFORM=minimal SKIP_PACKAGE_CHECK=1 "$installer" -i -a -y >> $davincibox_cli_log
     else
-	    sudo QT_QPA_PLATFORM=minimal SKIP_PACKAGE_CHECK=1 $installer -i -a -y
+	    sudo QT_QPA_PLATFORM=minimal SKIP_PACKAGE_CHECK=1 "$installer" -i -a -y
 	fi
     if [[ $? -eq 0 ]]; then
         install_success=true

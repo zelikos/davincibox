@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.0.1](https://github.com/zelikos/davincibox/compare/v4.0.0...v4.0.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* Workaround for issue [#144](https://github.com/zelikos/davincibox/issues/144) ([38dca1e](https://github.com/zelikos/davincibox/commit/38dca1e7f73cfeafa5a9c7c20db7c6ec20903fa4))
+
 ## [4.0.0](https://github.com/zelikos/davincibox/compare/v3.6.0...v4.0.0) (2026-12-26)
 
 
